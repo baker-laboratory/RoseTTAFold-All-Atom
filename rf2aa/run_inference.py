@@ -109,6 +109,7 @@ class ModelRunner:
         ).to(self.device)
         checkpoint = torch.load(self.config.checkpoint_path, map_location=self.device)
         self.model.load_state_dict(checkpoint['model_state_dict'])
+        self.model.eval()
 
     def construct_features(self):
         return self.raw_data.construct_features(self)
